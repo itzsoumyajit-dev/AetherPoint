@@ -4,19 +4,53 @@ import { hashSecret } from '../src/lib/security.js';
 
 const prisma = new PrismaClient();
 
-async function main() {
-  const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
-  const password = process.env.SEED_ADMIN_PASSWORD;
-  const name = process.env.SEED_ADMIN_NAME?.trim() || 'System Administrator';
+function promptHidden(question: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (!process.stdin.isTTY) {
+      reject(new Error('SEED_ADMIN_PASSWORD must be set in non-interactive mode.'));
+      return;
+    }
 
-  if (!email || !password) {
-    throw new Error(
-      'SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD environment variables must be set before running db:seed.'
-    );
+    process.stdout.write(question);
+    const stdin = process.stdin;
+    stdin.setRawMode(true);
+    stdin.resume();
+    stdin.setEncoding('utf8');
+
+    let input = '';
+    const onData = (char: string) => {
+      if (char === '\r' || char === '\n') {
+        stdin.setRawMode(false);
+        stdin.pause();
+        stdin.removeListener('data', onData);
+        process.stdout.write('\n');
+        resolve(input);
+      } else if (char === '\u0003') {
+        stdin.setRawMode(false);
+        process.stdout.write('\n');
+        process.exit(1);
+      } else if (char === '\u007f' || char === '\b') {
+        if (input.length > 0) input = input.slice(0, -1);
+      } else {
+        input += char;
+      }
+    };
+
+    stdin.on('data', onData);
+  });
+}
+
+async function main() {
+  const name = process.env.SEED_ADMIN_NAME?.trim() || 'Soumyajit';
+  const email = (process.env.SEED_ADMIN_EMAIL?.trim() || 'itsoumyajit@gmail.com').toLowerCase();
+  let password = process.env.SEED_ADMIN_PASSWORD || '';
+
+  if (!password) {
+    password = await promptHidden(`Enter password for Admin (${email}): `);
   }
 
   if (password.length < 8) {
-    throw new Error('SEED_ADMIN_PASSWORD must be at least 8 characters long.');
+    throw new Error('Admin password must be at least 8 characters long.');
   }
 
   const passwordHash = await hashSecret(password);
@@ -32,12 +66,12 @@ async function main() {
     select: { id: true, name: true, email: true, role: true },
   });
 
-  console.log(`Admin ready: ${admin.name} <${admin.email}> [${admin.role}]`);
+  console.log(`Admin account ready: ${admin.name} <${admin.email}> [${admin.role}]`);
 }
 
 main()
   .catch((err) => {
-    console.error('Seed error:', err);
+    console.error('Seed error:', err instanceof Error ? err.message : err);
     process.exit(1);
   })
   .finally(async () => {

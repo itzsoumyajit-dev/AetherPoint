@@ -4,7 +4,7 @@ import express from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { prisma } from './lib/prisma.js';
-import { errorHandler } from './middleware/error.js';
+import { errorHandler, HttpError } from './middleware/error.js';
 import { adminRouter } from './routes/admin.routes.js';
 import { authRouter } from './routes/auth.routes.js';
 import { userRouter } from './routes/user.routes.js';
@@ -34,7 +34,7 @@ app.use(
       if (allowedOrigins.includes(normalized)) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS policy blocked origin: ${origin}`));
+      return callback(new HttpError(403, `CORS policy blocked origin: ${origin}`));
     },
     credentials: true,
     exposedHeaders: ['Content-Disposition'],
@@ -49,6 +49,14 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many authentication attempts. Please try again shortly.' },
+});
+
+app.get('/', (_req, res) => {
+  res.json({ service: 'AetherPoint API', status: 'ok', health: '/api/health' });
+});
+
+app.get('/api', (_req, res) => {
+  res.json({ service: 'AetherPoint API', status: 'ok', health: '/api/health' });
 });
 
 app.get('/api/health', async (_req, res) => {

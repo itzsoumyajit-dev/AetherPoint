@@ -63,8 +63,8 @@ node node_modules/prisma/build/index.js generate
 Write-Host "[2/4] Applying Prisma migrations safely (npx prisma migrate deploy)..."
 node node_modules/prisma/build/index.js migrate deploy
 
-Write-Host "[3/4] Creating/updating Admin account (Soumyajit <itsoumyajit@gmail.com>)..."
-$adminPassSec = Read-Host "4) Enter password for Admin (itsoumyajit@gmail.com, min 8 chars)" -AsSecureString
+Write-Host "[3/4] Creating/updating Admin account (Soumyajit <itzsoumyajit@gmail.com>)..."
+$adminPassSec = Read-Host "4) Enter password for Admin (itzsoumyajit@gmail.com, min 8 chars)" -AsSecureString
 $bstr3 = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($adminPassSec)
 try {
   $env:SEED_ADMIN_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr3)
@@ -72,7 +72,7 @@ try {
   [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr3)
 }
 $env:SEED_ADMIN_NAME = "Soumyajit"
-$env:SEED_ADMIN_EMAIL = "itsoumyajit@gmail.com"
+$env:SEED_ADMIN_EMAIL = "itzsoumyajit@gmail.com"
 
 node node_modules/tsx/dist/cli.mjs prisma/seed.ts
 

@@ -42,7 +42,7 @@ function promptHidden(question: string): Promise<string> {
 
 async function main() {
   const name = process.env.SEED_ADMIN_NAME?.trim() || 'Soumyajit';
-  const email = (process.env.SEED_ADMIN_EMAIL?.trim() || 'itsoumyajit@gmail.com').toLowerCase();
+  const email = (process.env.SEED_ADMIN_EMAIL?.trim() || 'itzsoumyajit@gmail.com').toLowerCase();
   let password = process.env.SEED_ADMIN_PASSWORD || '';
 
   if (!password) {

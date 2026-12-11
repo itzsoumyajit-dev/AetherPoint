@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 
 const API_BASE = (process.env.VERIFY_API_BASE || 'http://localhost:4000').replace(/\/+$/, '');
-const ADMIN_EMAIL = process.env.VERIFY_ADMIN_EMAIL?.trim().toLowerCase();
+const ADMIN_EMAIL = (process.env.VERIFY_ADMIN_EMAIL?.trim() || 'itzsoumyajit@gmail.com').toLowerCase();
 const ADMIN_PASSWORD = process.env.VERIFY_ADMIN_PASSWORD;
 
 const prisma = new PrismaClient();
@@ -46,8 +46,8 @@ async function main() {
   assert(health.status === 200 && health.data?.database === 'connected', `Health check failed: ${health.status}`);
   console.log('2. Health endpoint OK:', JSON.stringify(health.data));
 
-  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
-    console.log('Skipping authenticated API flow checks (set VERIFY_ADMIN_EMAIL and VERIFY_ADMIN_PASSWORD to run full flow).');
+  if (!ADMIN_PASSWORD) {
+    console.log('Skipping authenticated API flow checks (set VERIFY_ADMIN_PASSWORD to run full flow).');
     return;
   }
 
@@ -56,7 +56,10 @@ async function main() {
     method: 'POST',
     body: JSON.stringify({ email: ADMIN_EMAIL, password: ADMIN_PASSWORD }),
   });
-  assert(loginRes.status === 200 && loginRes.data?.token, `Admin login failed (${loginRes.status}): ${JSON.stringify(loginRes.data)}`);
+  assert(
+    loginRes.status === 200 && loginRes.data?.token && loginRes.data?.actor?.email === ADMIN_EMAIL,
+    `Admin login failed (${loginRes.status}): ${JSON.stringify(loginRes.data)}`
+  );
   const adminToken = loginRes.data.token;
   console.log(`3. Admin login OK: ${loginRes.data.actor.name} <${loginRes.data.actor.email}>`);
 

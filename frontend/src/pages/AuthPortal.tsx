@@ -108,12 +108,12 @@ export const AuthPortal: React.FC = () => {
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDFCF9] border border-[#DAD6D0] text-[#202020] text-xs font-semibold shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#9F202B]" />
-            Daily 20-Point Attendance Intelligence
+            Daily 20-Point Swear Word Intelligence
           </div>
 
           <div className="space-y-3">
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#202020] leading-tight">
-              Precision <span className="text-[#9F202B]">Attendance &amp; Point</span> Governance.
+              Precision <span className="text-[#9F202B]">Swear Word &amp; Point</span> Governance.
             </h1>
             <p className="text-sm text-[#77736F] leading-relaxed">
               Every member begins each day with <span className="text-[#202020] font-semibold">20/20 points</span>.

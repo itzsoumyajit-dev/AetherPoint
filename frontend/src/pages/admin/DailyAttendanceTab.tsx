@@ -53,7 +53,7 @@ export const DailyAttendanceTab: React.FC<DailyAttendanceTabProps> = ({
       const res = await apiRequest<AttendanceResponse>(`/api/admin/attendance?${params.toString()}`);
       setData(res);
     } catch (err) {
-      showToast('Failed to load daily attendance', {
+      showToast('Failed to load daily swear word records', {
         description: err instanceof Error ? err.message : undefined,
         variant: 'error',
       });
@@ -179,7 +179,7 @@ export const DailyAttendanceTab: React.FC<DailyAttendanceTabProps> = ({
           <div className="p-6">
             <EmptyState
               icon={CalendarCheck}
-              title="No attendance rows match"
+              title="No swear word records match"
               description="Adjust your filter or initialize daily 20-point records for this date."
             />
           </div>

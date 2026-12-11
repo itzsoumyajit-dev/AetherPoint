@@ -38,7 +38,7 @@ import type { UserDashboardResponse } from '../types';
 
 const USER_NAV: NavItem[] = [
   { id: 'overview', label: 'My Overview', icon: LayoutDashboard },
-  { id: 'calendar', label: 'Attendance Calendar', icon: CalendarIcon },
+  { id: 'calendar', label: 'Swear Word Calendar', icon: CalendarIcon },
   { id: 'deductions', label: 'Deduction Log', icon: History },
   { id: 'performance', label: 'Monthly Performance', icon: BarChart3 },
 ];
@@ -303,7 +303,7 @@ export const UserDashboard: React.FC = () => {
                     <EmptyState
                       icon={CalendarIcon}
                       title="No records this month"
-                      description="Once daily attendance is recorded for this month, your score curve will render here."
+                      description="Once daily swear word records exist for this month, your score curve will render here."
                     />
                   ) : (
                     <div className="h-64">
@@ -424,7 +424,7 @@ export const UserDashboard: React.FC = () => {
                   <EmptyState
                     icon={CalendarIcon}
                     title="No Record Logged"
-                    description="No attendance or point record exists for this date."
+                    description="No swear word or point record exists for this date."
                   />
                 ) : (
                   <div className="space-y-4">
@@ -572,7 +572,7 @@ export const UserDashboard: React.FC = () => {
                   <EmptyState
                     icon={BarChart3}
                     title="No monthly history yet"
-                    description="Monthly analytics will appear once attendance records exist."
+                    description="Monthly analytics will appear once swear word records exist."
                   />
                 ) : (
                   <div className="h-72">

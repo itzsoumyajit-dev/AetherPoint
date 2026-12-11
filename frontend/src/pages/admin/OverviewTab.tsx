@@ -118,7 +118,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ data, onJumpToDeduct, 
               <EmptyState
                 icon={TrendingUp}
                 title="No performance data yet"
-                description="Once members have daily attendance records, their 14-day score curve will appear here."
+                description="Once members have daily swear word records, their 14-day score curve will appear here."
               />
             ) : (
               <ResponsiveContainer width="100%" height="100%">

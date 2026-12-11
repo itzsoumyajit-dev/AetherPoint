@@ -25,7 +25,7 @@ import { UsersTab } from './admin/UsersTab';
 const ADMIN_NAV: NavItem[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'users', label: 'All Users', icon: Users },
-  { id: 'attendance', label: 'Daily Attendance', icon: CalendarCheck2 },
+  { id: 'attendance', label: 'Daily Swear Word', icon: CalendarCheck2 },
   { id: 'points', label: 'Point Management', icon: MinusCircle },
   { id: 'history', label: 'History', icon: History },
   { id: 'reports', label: 'Reports', icon: BarChart3 },

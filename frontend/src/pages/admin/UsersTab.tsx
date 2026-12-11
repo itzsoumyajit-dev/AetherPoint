@@ -497,7 +497,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ selectedDate, onJumpToDeduct
       <Modal
         open={Boolean(calendarUser)}
         onClose={() => setCalendarUser(null)}
-        title={calendarUser ? `${calendarUser.name} · Attendance Calendar` : ''}
+        title={calendarUser ? `${calendarUser.name} · Swear Word Calendar` : ''}
         subtitle={calendarUser ? calendarUser.email : ''}
         maxWidthClass="max-w-4xl"
       >

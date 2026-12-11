@@ -1,0 +1,101 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Admin {
+  id                 String           @id @default(uuid())
+  name               String
+  email              String           @unique
+  passwordHash       String
+  role               String           @default("ADMIN")
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  deductions         PointDeduction[] @relation("DeductionCreatedBy")
+  reversedDeductions PointDeduction[] @relation("DeductionReversedBy")
+  auditLogs          AuditLog[]
+}
+
+model User {
+  id           String           @id @default(uuid())
+  name         String
+  email        String           @unique
+  pinHash      String
+  isActive     Boolean          @default(true)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  dailyRecords DailyRecord[]
+  deductions   PointDeduction[]
+  auditLogs    AuditLog[]       @relation("AuditTargetUser")
+
+  @@index([name])
+  @@index([isActive])
+}
+
+model DailyRecord {
+  id              String           @id @default(uuid())
+  userId          String
+  date            DateTime         @db.Date
+  startingPoints  Int              @default(20)
+  totalDeducted   Int              @default(0)
+  remainingPoints Int              @default(20)
+  notes           String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deductions      PointDeduction[]
+
+  @@unique([userId, date])
+  @@index([date])
+  @@index([userId, date])
+}
+
+model PointDeduction {
+  id                String      @id @default(uuid())
+  dailyRecordId     String
+  userId            String
+  adminId           String
+  points            Int
+  reason            String
+  isReversed        Boolean     @default(false)
+  reversedAt        DateTime?
+  reversedByAdminId String?
+  reversalReason    String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  dailyRecord       DailyRecord @relation(fields: [dailyRecordId], references: [id], onDelete: Cascade)
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  admin             Admin       @relation("DeductionCreatedBy", fields: [adminId], references: [id])
+  reversedByAdmin   Admin?      @relation("DeductionReversedBy", fields: [reversedByAdminId], references: [id])
+
+  @@index([dailyRecordId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  action       String
+  entityType   String
+  entityId     String
+  actorType    String
+  adminId      String?
+  targetUserId String?
+  previousState Json?
+  newState     Json?
+  reason       String?
+  ipAddress    String?
+  createdAt    DateTime @default(now())
+  admin        Admin?   @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  targetUser   User?    @relation("AuditTargetUser", fields: [targetUserId], references: [id], onDelete: SetNull)
+
+  @@index([action])
+  @@index([targetUserId])
+  @@index([createdAt])
+}
